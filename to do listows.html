@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily To-Do List</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#2a9d8f;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.container{
+max-width:500px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+input[type="text"]{
+width:80%;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#e63946;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-left:5px;
+}
+
+button:hover{
+background:#c1121f;
+}
+
+ul{
+list-style-type:none;
+padding:0;
+}
+
+li{
+padding:10px;
+border-bottom:1px solid #ccc;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+li.completed{
+text-decoration: line-through;
+color: gray;
+}
+
+.task-buttons button{
+background:#264653;
+padding:5px 10px;
+margin-left:5px;
+}
+
+.task-buttons button:hover{
+background:#1f7a6f;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📝 Daily To-Do List</h1>
+<p>Track your tasks easily</p>
+</header>
+
+<div class="container">
+
+<div>
+<input type="text" id="taskInput" placeholder="Enter new task...">
+<button onclick="addTask()">Add Task</button>
+</div>
+
+<ul id="taskList">
+<!-- Tasks will appear here -->
+</ul>
+
+</div>
+
+<script>
+
+function addTask(){
+let input = document.getElementById("taskInput");
+let task = input.value.trim();
+
+if(task === ""){
+alert("Please enter a task!");
+return;
+}
+
+let li = document.createElement("li");
+li.innerHTML = `<span>${task}</span>
+<div class="task-buttons">
+<button onclick="completeTask(this)">✔️</button>
+<button onclick="deleteTask(this)">🗑️</button>
+</div>`;
+
+document.getElementById("taskList").appendChild(li);
+input.value="";
+}
+
+function completeTask(btn){
+let li = btn.parentElement.parentElement;
+li.classList.toggle("completed");
+}
+
+function deleteTask(btn){
+let li = btn.parentElement.parentElement;
+li.remove();
+}
+
+</script>
+
+</body>
+</html>

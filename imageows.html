@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Gallery with Lightbox</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#264653;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+.container{
+max-width:1000px;
+margin:30px auto;
+padding:20px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+}
+
+.gallery img{
+width:100%;
+cursor:pointer;
+border-radius:8px;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* Lightbox Styles */
+
+#lightboxOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:1000;
+}
+
+#lightboxOverlay img{
+max-width:90%;
+max-height:90%;
+border-radius:10px;
+}
+
+#closeBtn{
+position:absolute;
+top:20px;
+right:30px;
+font-size:30px;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🖼 My Image Gallery</h1>
+<p>Click an image to view in lightbox</p>
+</header>
+
+<div class="container">
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e2" alt="Beach">
+<img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da" alt="Mountains">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="City">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Nature">
+<img src="https://images.unsplash.com/photo-1548013146-72479768bada" alt="Snow">
+<img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365" alt="Thailand">
+<img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d" alt="Desert">
+<img src="https://images.unsplash.com/photo-1519817914152-22f7e8f5e4c7" alt="Forest">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Lake">
+
+</div>
+
+</div>
+
+<!-- Lightbox Overlay -->
+
+<div id="lightboxOverlay" onclick="closeLightbox()">
+<span id="closeBtn">&times;</span>
+<img id="lightboxImage" src="">
+</div>
+
+<script>
+
+// Get all gallery images
+const images = document.querySelectorAll('.gallery img');
+const lightboxOverlay = document.getElementById('lightboxOverlay');
+const lightboxImage = document.getElementById('lightboxImage');
+
+// Open lightbox
+images.forEach(img => {
+img.addEventListener('click', function(){
+lightboxImage.src = this.src;
+lightboxOverlay.style.display = 'flex';
+});
+});
+
+// Close lightbox
+function closeLightbox(){
+lightboxOverlay.style.display = 'none';
+}
+
+</script>
+
+</body>
+</html>

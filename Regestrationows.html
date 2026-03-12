@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enthusia Tech Fest</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f4f4;
+}
+
+/* Navbar */
+
+nav{
+background:#1d3557;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* Header */
+
+header{
+background:#457b9d;
+color:white;
+text-align:center;
+padding:60px 20px;
+}
+
+section{
+padding:40px;
+max-width:1000px;
+margin:auto;
+}
+
+/* Event Cards */
+
+.events{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:8px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+/* Form */
+
+form{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0 15px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#e63946;
+color:white;
+border:none;
+padding:12px;
+width:100%;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#c1121f;
+}
+
+#success{
+display:none;
+color:green;
+font-weight:bold;
+text-align:center;
+}
+
+/* Footer */
+
+footer{
+background:#1d3557;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+<a href="#home">Home</a>
+<a href="#events">Events</a>
+<a href="#register">Register</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- Home -->
+
+<header id="home">
+<h1>🎉 Enthusia Tech Fest 2026</h1>
+<p>Innovation • Technology • Competition</p>
+</header>
+
+<!-- Events -->
+
+<section id="events">
+
+<h2>🏆 Events</h2>
+
+<div class="events">
+
+<div class="card">
+<h3>💻 Hackathon</h3>
+<p>24 hour coding challenge.</p>
+</div>
+
+<div class="card">
+<h3>👨‍💻 Coding Contest</h3>
+<p>Test your programming skills.</p>
+</div>
+
+<div class="card">
+<h3>🤖 Robotics</h3>
+<p>Build and battle robots.</p>
+</div>
+
+<div class="card">
+<h3>🎮 Gaming</h3>
+<p>Compete in esports tournaments.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- Registration -->
+
+<section id="register">
+
+<h2>📝 Event Registration</h2>
+
+<form onsubmit="registerEvent(event)">
+
+<label>Full Name</label>
+<input type="text" required>
+
+<label>Email</label>
+<input type="email" required>
+
+<label>Phone</label>
+<input type="tel" required>
+
+<label>Select Event</label>
+<select required>
+<option value="">Choose Event</option>
+<option>Hackathon</option>
+<option>Coding Contest</option>
+<option>Robotics</option>
+<option>Gaming</option>
+</select>
+
+<button type="submit">Register</button>
+
+<p id="success">✅ Registration Successful!</p>
+
+</form>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+<h2>📞 Contact</h2>
+
+<p>Email: owaishanafi70@gmail.com</p>
+<p>Phone: +91 9201719177</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Enthusia Tech Fest | College Technical Festival</p>
+
+</footer>
+
+<script>
+
+function registerEvent(event){
+event.preventDefault();
+document.getElementById("success").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
